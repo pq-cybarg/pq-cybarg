@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-label="pq-cybarg — post-quantum cryptography, formal verification, opsec">
+  <title>pq-cybarg — post-quantum cryptography · formal verification · opsec</title>
+
+  <defs>
+    <!-- palette -->
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"   stop-color="#7CFCB0"/>
+      <stop offset="0.5" stop-color="#5BE9E0"/>
+      <stop offset="1"   stop-color="#7FD1FF"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0"    stop-color="#5BE9E0" stop-opacity="0"/>
+      <stop offset="0.5"  stop-color="#5BE9E0" stop-opacity="0.55"/>
+      <stop offset="1"    stop-color="#5BE9E0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.4" r="0.75">
+      <stop offset="0"   stop-color="#0d1320"/>
+      <stop offset="1"   stop-color="#070a10"/>
+    </radialGradient>
+
+    <!-- post-quantum lattice: a tiled dot grid -->
+    <pattern id="lattice" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#1f3b44"/>
+    </pattern>
+
+    <!-- reveal mask for the typed subtitle -->
+    <clipPath id="typeClip">
+      <rect x="0" y="0" width="0" height="300">
+        <animate attributeName="width" values="0;0;640" keyTimes="0;0.28;0.78"
+                 dur="6s" begin="0s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- backdrop -->
+  <rect width="1000" height="300" fill="url(#vignette)"/>
+  <rect width="1000" height="300" fill="url(#lattice)" opacity="0.6"/>
+  <rect width="1000" height="300" fill="none" stroke="#163039" stroke-width="1"/>
+
+  <!-- animated lattice cluster (key-exchange motif): nodes + edges, top-left -->
+  <g stroke="#2b6e6a" stroke-width="1" opacity="0.9">
+    <line x1="120" y1="70" x2="210" y2="55"/>
+    <line x1="210" y1="55" x2="280" y2="110"/>
+    <line x1="120" y1="70" x2="180" y2="140"/>
+    <line x1="180" y1="140" x2="280" y2="110"/>
+    <line x1="210" y1="55" x2="180" y2="140"/>
+    <line x1="820" y1="225" x2="900" y2="200"/>
+    <line x1="820" y1="225" x2="870" y2="270"/>
+    <line x1="900" y1="200" x2="870" y2="270"/>
+  </g>
+  <g fill="#5BE9E0">
+    <circle cx="120" cy="70"  r="3"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.1s" begin="0s"   repeatCount="indefinite"/></circle>
+    <circle cx="210" cy="55"  r="3"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.1s" begin="0.4s" repeatCount="indefinite"/></circle>
+    <circle cx="280" cy="110" r="3"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.1s" begin="0.8s" repeatCount="indefinite"/></circle>
+    <circle cx="180" cy="140" r="3"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.1s" begin="1.2s" repeatCount="indefinite"/></circle>
+    <circle cx="820" cy="225" r="3"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.1s" begin="0.6s" repeatCount="indefinite"/></circle>
+    <circle cx="900" cy="200" r="3"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.1s" begin="1.0s" repeatCount="indefinite"/></circle>
+    <circle cx="870" cy="270" r="3"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.1s" begin="1.4s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- shell prompt line -->
+  <text x="120" y="120" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
+        font-size="17" fill="#3f7d74">pq-cybarg:~$ <tspan fill="#9fb4c7">whoami</tspan></text>
+
+  <!-- title -->
+  <text x="118" y="184" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
+        font-size="68" font-weight="700" fill="url(#title)" filter="url(#glow)" letter-spacing="1">
+    pq-cybarg
+    <animate attributeName="opacity" values="0;1" dur="0.9s" begin="0s" fill="freeze"/>
+  </text>
+
+  <!-- typed subtitle, revealed by clip -->
+  <g clip-path="url(#typeClip)">
+    <text x="120" y="228" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
+          font-size="21" fill="#8fd9c9">post-quantum cryptography<tspan fill="#3f7d74"> · </tspan><tspan fill="#7FD1FF">formal verification</tspan><tspan fill="#3f7d74"> · </tspan><tspan fill="#7CFCB0">opsec</tspan></text>
+  </g>
+  <!-- blinking cursor that tracks the reveal end, then parks -->
+  <rect y="211" width="11" height="22" fill="#5BE9E0">
+    <animate attributeName="x" values="120;120;640" keyTimes="0;0.28;0.78" dur="6s" begin="0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0;1" dur="1s" begin="0s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- bio echo -->
+  <text x="120" y="266" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
+        font-size="14" fill="#46606f">&lt;post-quantum-noise-sound&gt;</text>
+
+  <!-- sweeping scanline -->
+  <rect x="0" width="1000" height="2" fill="url(#scan)">
+    <animate attributeName="y" values="-4;304" dur="5.5s" begin="0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.9;0" dur="5.5s" begin="0s" repeatCount="indefinite"/>
+  </rect>
+</svg>
