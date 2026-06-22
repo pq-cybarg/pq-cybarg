@@ -71,6 +71,11 @@ Reverse-tethering, privacy-chain, and threat-detection app for Android.
 - **What it does** — Built for hostile networks (e.g. security conferences): **reverse-tethers** the phone through a laptop; routes traffic through a **self-composed privacy chain** (WireGuard, Mullvad with PQ tunnels + DAITA, Nym's Sphinx mixnet, Tor with the full obfs4/meek/webtunnel/conjure bridge stack); **detects** IMSI catchers, evil-twin APs, BLE trackers and permission drift; and offers a one-toggle **conference lockdown** with attestation snapshot, honeypot, tamper-watcher and an incident-response runbook.
 - **Why it exists** — At a conference the local cellular/Wi-Fi can't be trusted. This puts reverse-tethering, post-quantum VPN chaining, and on-device threat detection behind a single hardening switch.
 
+### 🎬 [aegisub-upgraded](https://github.com/pq-cybarg/aegisub-upgraded) · `C++` · `Lua`
+LLM-powered subtitling built into the Aegisub editor — with a security/opsec audit.
+- **What it does** — Adds native **Translate / Condense / Proofread / Rephrase** commands to Aegisub via a provider-agnostic client (Anthropic, OpenAI, and local **Ollama / llama.cpp** for zero data egress), with the request/response core unit-tested. Ships with a full **security, opsec & cryptography audit**: hardened/verified TLS, API keys kept out of `argv` and off disk, and a documented non-PQ-TLS finding plus the CRC-32 cache keys identified as the **SHA-3 drop-in** candidates.
+- **Why it exists** — Subtitle and fansub workflows are adopting LLMs with little thought to where the text and the API keys actually go. This is a usable, local-first integration whose threat model — data egress, key handling, transport crypto — is written down and addressed rather than ignored.
+
 ---
 
 ## Opsec tooling
