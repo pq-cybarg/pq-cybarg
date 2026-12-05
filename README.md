@@ -125,3 +125,5 @@ A **formally-verified** anatomy of the AI capital loop.
 Independent cryptanalysis and review are invited — `resistant@tuta.com`
 
 </div>
+
+If you would like to buy me a coffee to support my work, I accept QRL to the following donor address (not mixed with personal funds): Q020700dd819e151f7b21bbd7c6565f894057f8fe7b6d0bb819bdb4bf55a55f0604d7addc2da1c5
