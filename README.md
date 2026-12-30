@@ -10,6 +10,8 @@
 [![Contact](https://img.shields.io/badge/contact-resistant@tuta.com-7FD1FF?style=for-the-badge&labelColor=0a0e14)](mailto:resistant@tuta.com)
 
 ![Rust](https://img.shields.io/badge/Rust-000?style=flat-square&logo=rust&logoColor=fff)
+![Go](https://img.shields.io/badge/Go-2b3a4a?style=flat-square&logo=go&logoColor=fff)
+![C](https://img.shields.io/badge/C-2b3a4a?style=flat-square&logo=c&logoColor=fff)
 ![Python](https://img.shields.io/badge/Python-2b3a4a?style=flat-square&logo=python&logoColor=fff)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2b3a4a?style=flat-square&logo=kotlin&logoColor=fff)
 ![Lean 4](https://img.shields.io/badge/Lean_4-2b3a4a?style=flat-square)
@@ -25,13 +27,34 @@
 
 ## `whoami`
 
-I build **post-quantum security tooling that comes with its own proof of correctness.** The recurring pattern across this account: take a real-world security problem — messaging, on-chain signatures, endpoint forensics, running an LLM over untrusted files, surviving a hostile network — implement it against the modern PQC suite (**ML-KEM**, **ML-DSA**, **SLH-DSA**, AES-256-GCM, SHA-3), and then **pin the part that matters to a machine-checked proof** (Lean 4, EasyCrypt, Coq, Gobra) or a model checker (Z3/SMT, TLA+, Alloy) so the security claim is something you can verify, not just trust.
+I build **post-quantum security tooling that comes with its own proof of correctness.** The recurring pattern across this account: take a real-world security problem — messaging, on-chain signatures, a chain you can actually run, endpoint forensics, an LLM over untrusted files, a hostile network — implement it against the modern PQC suite (**ML-KEM**, **ML-DSA**, **SLH-DSA**, AES-256-GCM, SHA-3), and then **pin the part that matters to a machine-checked proof** (Lean 4, EasyCrypt, Coq, Gobra, F*) or a model checker (Z3/SMT, TLA+, Alloy) so the security claim is something you can verify, not just trust.
 
-Everything here is **local-first, no-telemetry, opsec-conscious** — including the tool that manages the identities these repos are pushed under.
+Everything here is **local-first, no-telemetry, opsec-conscious**.
 
 > Most of this is experimental, pre-release, and explicitly **not audited or certified**. Where that's true, each repo says so loudly and states its real threat model up front.
 
-**🔎 Browse everything with live descriptions, README snippets and download links → [pq-cybarg.github.io](https://pq-cybarg.github.io/)**
+**🔎 The live catalog autoupdates from the GitHub API — descriptions, README snippets, sites, and release downloads → [pq-cybarg.github.io](https://pq-cybarg.github.io/)**
+
+---
+
+## QRL 2.0
+
+### 🧱 [qrl-popup-nodes](https://github.com/pq-cybarg/qrl-popup-nodes) · `Go` · [site ↗](https://pq-cybarg.github.io/qrl-popup-nodes/)
+Rootless, hardened popup stack for a QRL 2.0 node.
+- **What it does** — Packages `gqrl` + `qrysm` + a validator and an operator dashboard as **rootless, read-only** containers (seccomp, AppArmor, SELinux), with three variants side by side. It vendors pinned public artifacts from the QRL project. **Not affiliated with or endorsed by The QRL Foundation.**
+- **Why it exists** — Standing up a post-quantum chain node should not mean a privileged, unreproducible compose file. The threat model and the two-builder reproducibility check are in the repo.
+
+### 🌉 [arql](https://github.com/pq-cybarg/arql) · `JavaScript` · [site ↗](https://pq-cybarg.github.io/arql/)
+Native USDC on Circle's Arc Testnet, minted on QRL 2.0 as a QRC-20.
+- **What it does** — Locks native USDC on Arc and mints on **QRVM** (Hyperion contracts, ML-DSA-87 accounts, SLH-DSA attestation). Arc consensus is still elliptic-curve, so a QRVM-anchored **code seal** has to match before QRL mints. Settlement desk is the Pages site.
+- **Why it exists** — A stablecoin path onto a post-quantum VM that does not pretend Arc's validator set is quantum-safe.
+
+### ⏳ [zond-deadman-switch](https://github.com/pq-cybarg/zond-deadman-switch)
+- **What it does** — A configurable **dead-man's-switch** of smart contracts for QRL's **Zond** chain: actions that fire if the owner stops checking in.
+- **Why it exists** — "If I disappear" guarantees need a quantum-resistant settlement layer. *(Early-stage.)*
+
+### 🗡️ [zRonin](https://github.com/pq-cybarg/zRonin)
+- Reserved, early-stage repo (license only today) — placeholder for forthcoming QRL work.
 
 ---
 
@@ -39,18 +62,28 @@ Everything here is **local-first, no-telemetry, opsec-conscious** — including 
 
 ### 🛰️ [talkrypt](https://github.com/pq-cybarg/talkrypt) · `Rust`
 Post-quantum, end-to-end-encrypted, forward-secret chat over Tor (CLI/TUI).
-- **What it does** — Establishes forward-secret sessions secured with the **CNSA 2.0** suite (ML-KEM-1024 key exchange, ML-DSA-87 signatures, AES-256-GCM) in pure Rust, and carries them over Tor from a terminal client.
-- **Why it exists** — A usable reference for *harvest-now-decrypt-later*-resistant messaging when you commit fully to the CNSA 2.0 algorithm set and a CSfC-style layered architecture — with the limits (not FIPS-validated, not accredited, not audited) stated up front instead of oversold.
+- **What it does** — Forward-secret sessions on the **CNSA 2.0** suite (ML-KEM-1024, ML-DSA-87, AES-256-GCM) in Rust, carried over Tor. The repo includes F* and EasyCrypt proofs plus Kani harnesses for hand-written models and the wire decoders, **not** for the full Rust implementation.
+- **Why it exists** — A usable reference for *harvest-now-decrypt-later*-resistant messaging when you commit to that algorithm set. It is **not** FIPS-validated, **not** CSfC-accredited, **not** audited. The README says that before it says anything else.
+
+### 🤖 [robobus-benchmarks](https://github.com/pq-cybarg/robobus-benchmarks) · [site ↗](https://pq-cybarg.github.io/robobus-benchmarks/)
+Full-system benchmarks for a post-quantum real-time robotics bus.
+- **What it does** — One portable script measures a nanosecond shared-memory bus, CNSA 2.0 key agreement (ML-KEM / ML-DSA), and DDS-Security. A missing backend is recorded as **SKIPPED**, so the same script runs on every platform.
+- **Why it exists** — That stack spans nanoseconds to full handshakes. Collapsing it into one latency number is how benchmarks lie.
 
 ### 🔗 [sui-pq](https://github.com/pq-cybarg/sui-pq) · `Lean` · `Move`
 FIPS-205 SLH-DSA verifier for the Sui blockchain, with a Lean 4 machine-checked spec.
-- **What it does** — An **on-chain post-quantum signature verifier** (SLH-DSA / SPHINCS+, FIPS-205) written in Sui Move, backed by a Lean 4 formalization and bytecode-equivalence proofs — shipped inside a broad Sui workspace (SDK, wallets, Walrus, Seal, DeepBook, zkLogin, oracles, bridge, and contract-layer PQ authorization primitives).
-- **Why it exists** — Smart-contract platforms have no native post-quantum signatures; this demonstrates a contract-layer PQ verifier whose correctness is *machine-checked* rather than merely tested, so a chain can gate value behind quantum-resistant signatures today.
+- **What it does** — An **on-chain post-quantum signature verifier** (SLH-DSA / SPHINCS+, FIPS-205) in Sui Move, backed by a Lean 4 formalization and bytecode-equivalence proofs, inside a broad Sui workspace.
+- **Why it exists** — Smart-contract platforms have no native post-quantum signatures. This puts a contract-layer verifier behind a machine-checked spec rather than tests alone.
 
 ### 🧮 [ml-adsa-site](https://github.com/pq-cybarg/ml-adsa-site) · `docs` · [site ↗](https://pq-cybarg.github.io/ml-adsa-site/)
 ML-ADSA — a trapdoor-free, BLS-like **aggregate** signature that stays post-quantum.
-- **What it does** — Publishes the documentation for **ML-ADSA**: a trapdoor-free aggregate signature over ML-DSA-87 (FIPS-204) that compresses many signers into one short signature like BLS, but post-quantum — machine-checked across **EasyCrypt, Coq, and Gobra**.
-- **Why it exists** — Aggregate signatures today are dominated by BLS, which is *not* quantum-safe. This is a **defensive publication** of a PQ alternative, inviting independent cryptanalysis. (Implementation repo is private; this is the public record.)
+- **What it does** — Public documentation for **ML-ADSA**: aggregate signatures over ML-DSA-87 (FIPS-204), machine-checked across **EasyCrypt, Coq, and Gobra**.
+- **Why it exists** — Aggregate signatures today are dominated by BLS, which is not quantum-safe. This is a **defensive publication**. The implementation repo is private. This is the public record. Independent cryptanalysis is invited.
+
+### ⚡ [fastgit](https://github.com/pq-cybarg/fastgit) · `C` · [⬇ v0.1.1](https://github.com/pq-cybarg/fastgit/releases/tag/v0.1.1)
+A hash-agile Git implementation in C.
+- **What it does** — SHA-256 by default, with SHA-384 (CNSA), SHA-3/SHAKE available. Loose objects and pack v2 read are interoperable with Git's layout. Smart HTTP/SSH, merge/rebase, and the io_uring path are still marked planned. `brew install pq-cybarg/fastgit/fastgit` via [homebrew-fastgit](https://github.com/pq-cybarg/homebrew-fastgit).
+- **Why it exists** — Hash agility and measured throughput, with the unfinished parts labeled unfinished.
 
 ---
 
@@ -58,32 +91,33 @@ ML-ADSA — a trapdoor-free, BLS-like **aggregate** signature that stays post-qu
 
 ### 🧷 [digger](https://github.com/pq-cybarg/digger) · `Python` · [site ↗](https://pq-cybarg.github.io/digger/)
 Cross-platform endpoint forensics suite that runs entirely on your machine.
-- **What it does** — Collects artifacts, stores them in a **dual SHA-256 + SHA3-256 hash-chained** evidence store, and runs **32 detectors** (a defensive mirror of every offensive kill-chain phase) with local-LLM triage — emitting **ML-DSA-65-signed** evidence and reports. 337 tests; macOS/Linux/Windows.
-- **Why it exists** — Responders need defensible, court-credible local forensics that don't phone home and can't be silently altered. Codified ethics + PQ-signed chain-of-custody make the output trustworthy with zero cloud dependency.
+- **What it does** — Collects artifacts into a **dual SHA-256 + SHA3-256 hash-chained** evidence store and runs detectors across the kill chain with local-LLM triage, emitting **ML-DSA-65-signed** reports. macOS/Linux/Windows.
+- **Why it exists** — Responders need local forensics that don't phone home and can't be silently altered.
 
 ### 📦 [seck](https://github.com/pq-cybarg/seck) · `Rust`
 Sandboxed-LLM file/project analyzer with a **machine-checked IO boundary**.
-- **What it does** — Runs a local LLM (llama.cpp / Ollama / MLX) against a file or directory inside an OS-level sandbox (Landlock+seccomp+ns, Seatbelt, AppContainer, rootless podman), with a Rust **typestate** that statically prevents untrusted bytes from ever reaching `argv` / `env` / paths / URLs / DNS — plus a **Lean 4 proof** that the boundary holds for every well-typed program. No network egress during analysis.
-- **Why it exists** — "Analyze this untrusted file with an LLM" is a prompt-injection and exfiltration minefield; seck turns the safe boundary into a compile-time *and* machine-checked guarantee.
+- **What it does** — Runs a local LLM (llama.cpp / Ollama / MLX) against a file or directory inside an OS sandbox (Landlock+seccomp+ns, Seatbelt, AppContainer, rootless podman). A Rust typestate keeps untrusted bytes out of `argv`, env, paths, URLs, and DNS, with a Lean 4 proof of that boundary for well-typed programs.
+- **Why it exists** — "Analyze this untrusted file with an LLM" is a prompt-injection and exfiltration problem. The safe boundary is a compile-time guarantee.
 
 ### 📡 [tetherand](https://github.com/pq-cybarg/tetherand) · `Kotlin` · [site ↗](https://pq-cybarg.github.io/tetherand/) · [⬇ download v0.1](https://github.com/pq-cybarg/tetherand/releases/tag/v0.1)
 Reverse-tethering, privacy-chain, and threat-detection app for Android.
-- **What it does** — Built for hostile networks (e.g. security conferences): **reverse-tethers** the phone through a laptop; routes traffic through a **self-composed privacy chain** (WireGuard, Mullvad with PQ tunnels + DAITA, Nym's Sphinx mixnet, Tor with the full obfs4/meek/webtunnel/conjure bridge stack); **detects** IMSI catchers, evil-twin APs, BLE trackers and permission drift; and offers a one-toggle **conference lockdown** with attestation snapshot, honeypot, tamper-watcher and an incident-response runbook.
-- **Why it exists** — At a conference the local cellular/Wi-Fi can't be trusted. This puts reverse-tethering, post-quantum VPN chaining, and on-device threat detection behind a single hardening switch.
+- **What it does** — For hostile networks: **reverse-tethers** the phone through a laptop, routes through a self-composed privacy chain (WireGuard, Mullvad with PQ tunnels, Nym, Tor with the obfs4/meek/webtunnel/conjure stack), and detects IMSI catchers, evil-twin APs, BLE trackers, and permission drift. One switch for conference lockdown.
+- **Why it exists** — At a conference the local cellular and Wi-Fi cannot be trusted.
 
-### 🎬 [aegisub-upgraded](https://github.com/pq-cybarg/aegisub-upgraded) · `C++` · `Lua`
-LLM-powered subtitling built into the Aegisub editor — with a security/opsec audit.
-- **What it does** — Adds native **Translate / Condense / Proofread / Rephrase** commands to Aegisub via a provider-agnostic client (Anthropic, OpenAI, and local **Ollama / llama.cpp** for zero data egress), with the request/response core unit-tested. Ships with a full **security, opsec & cryptography audit**: hardened/verified TLS, API keys kept out of `argv` and off disk, and a documented non-PQ-TLS finding plus the CRC-32 cache keys identified as the **SHA-3 drop-in** candidates.
-- **Why it exists** — Subtitle and fansub workflows are adopting LLMs with little thought to where the text and the API keys actually go. This is a usable, local-first integration whose threat model — data egress, key handling, transport crypto — is written down and addressed rather than ignored.
+### 🧪 [crucible](https://github.com/pq-cybarg/crucible) · `Python` · [site ↗](https://pq-cybarg.github.io/crucible/)
+Local workbench for open-weight models: run, diagnose, edit, restore, benchmark.
+- **What it does** — A local agent harness and GUI. It locates where a refusal lives in the weights and measures what a cut removes before anything is edited. llama.cpp serving, optional torch, optional LoRA retraining.
+- **Why it exists** — You cannot responsibly change a guardrail you have not measured.
 
----
+### 🎬 [aegisub-upgraded](https://github.com/pq-cybarg/aegisub-upgraded) · `C` · `Lua`
+LLM-powered subtitling inside Aegisub, with the egress and key handling written down.
+- **What it does** — Translate, condense, proofread, and rephrase on the selected lines, plus Whisper transcription, through a provider-agnostic client (Anthropic, OpenAI, or local Ollama / llama.cpp). API keys stay out of `argv` and off disk.
+- **Why it exists** — Subtitle workflows are adopting LLMs without deciding where the text and the keys go.
 
-## Opsec tooling
-
-### 🔐 [ghidbar](https://github.com/pq-cybarg/ghidbar) · `Shell`
-The multi-identity GitHub safety tool — **this profile was published with it.**
-- **What it does** — `ghid` is a CLI that forces identity-aliased SSH URLs (`git@github-<id>:owner/repo`), **locks a repo to one identity** via a pre-push hook, verifies the identity GitHub *actually* sees, and rewrites remotes; `ghidbar` is a macOS menu-bar companion showing the current repo's bound identity.
-- **Why it exists** — GitHub authenticates SSH by **key fingerprint**, not the cosmetic `User` field — so a machine with several identities will silently push under the wrong account. ghid makes that mistake impossible.
+### 🧰 [opengrok](https://github.com/pq-cybarg/opengrok) · `Rust`
+Local open build of the Grok Build suite, with a Colibrì submodule for a local model backend.
+- **What it does** — A checkout of the Apache-2.0 Grok Build tree, built so the open binary is a separate command from the commercial CLI. Colibrì stays an unmodified submodule.
+- **Why it exists** — The open tree should run on its own, not only be described.
 
 ---
 
@@ -91,19 +125,18 @@ The multi-identity GitHub safety tool — **this profile was published with it.*
 
 ### 🫧 [bubble-map](https://github.com/pq-cybarg/bubble-map) · `Python` · [site ↗](https://pq-cybarg.github.io/bubble-map/)
 A **formally-verified** anatomy of the AI capital loop.
-- **What it does** — A forensic analysis of the circular funding among the major AI/compute firms, with the falsifiable core proven by four independent engines (**Tarjan SCC, Z3/SMT, TLA+, Alloy**), layered claims that keep *proof* separate from *evidence* separate from *speculation*, an interactive dashboard + globe, and a transparent server-less poll.
-- **Why it exists** — "AI bubble" claims are usually vibes. This pins the structural core to machine-checked proofs and open data anyone can reproduce with `bash run_all.sh`.
+- **What it does** — Forensic analysis of the circular funding among the major AI/compute firms. The falsifiable core is checked with **Tarjan SCC, Z3/SMT, TLA+, and Alloy**. Proof, evidence, and speculation stay in separate layers. Dashboard, globe, and a server-less poll.
+- **Why it exists** — "AI bubble" claims are usually vibes. `bash run_all.sh` reproduces the checked core.
 
----
+### 🗺️ [weak-intel](https://github.com/pq-cybarg/weak-intel) · [site ↗](https://pq-cybarg.github.io/bubble-map/weak.intel/)
+Dual-use map of the cyber and operator landscape. Companion to bubble-map.
+- **What it does** — One stack, two faces: cryptography, intrusion sets, crime, defenders, and collection surfaces, plus cryptographically relevant quantum computers. Z3/TLA+ checks are labeled **proven**. Public-record claims are labeled **evidenced**. The rest stays speculation. Reproduce with `bash run_all.sh`.
+- **Why it exists** — A CRQC reprices harvested RSA/ECC ciphertext and classical signatures. That claim is only useful if the proved part is not mixed with the sourced part.
 
-## QRL / Zond (post-quantum chain)
-
-### ⏳ [zond-deadman-switch](https://github.com/pq-cybarg/zond-deadman-switch)
-- **What it does** — A configurable **dead-man's-switch** system of smart contracts for QRL's **Zond** (post-quantum) chain: actions that fire automatically if the owner stops checking in.
-- **Why it exists** — Key-recovery and "if I disappear" guarantees need a quantum-resistant settlement layer; QRL Zond provides one. *(Early-stage.)*
-
-### 🗡️ [zRonin](https://github.com/pq-cybarg/zRonin)
-- Reserved, early-stage repo (license only today) — placeholder for forthcoming QRL/Zond work.
+### ⚖️ [lawnavi](https://github.com/pq-cybarg/lawnavi) · [site ↗](https://pq-cybarg.github.io/lawnavi/)
+A plain-English map of United States law, plus a legal Theory Builder.
+- **What it does** — One self-contained page: federal, state, local, territorial, and tribal structure, procedure, and schools of interpretation, with import/export to Akoma Ntoso, LegalRuleML, AIF, and IRAC. Optional localhost sidecar for a PQC-encrypted matter vault. **No third-party requests.** Educational information only. **Not legal advice.** The author is not a lawyer.
+- **Why it exists** — A map of the system that runs offline and says, in the first screen, that it is not the practice of law.
 
 ---
 
@@ -111,7 +144,9 @@ A **formally-verified** anatomy of the AI capital loop.
 <summary><b>Forks &amp; community contributions</b></summary>
 
 - [qrl-ecosystem-index](https://github.com/pq-cybarg/qrl-ecosystem-index) — contributions to the QRL ecosystem project index.
-- [claude-code](https://github.com/pq-cybarg/claude-code) — fork.
+- [opentitan](https://github.com/pq-cybarg/opentitan) — open silicon root of trust.
+- [faiss](https://github.com/pq-cybarg/faiss), [sglang](https://github.com/pq-cybarg/sglang), [x-algorithm](https://github.com/pq-cybarg/x-algorithm) — local forks of search, serving, and ranking code.
+- [heretic](https://github.com/pq-cybarg/heretic), [scarlet-fork](https://github.com/pq-cybarg/scarlet-fork), [neurocraft-fly-public](https://github.com/pq-cybarg/neurocraft-fly-public), [Digital_twin_brain-open](https://github.com/pq-cybarg/Digital_twin_brain-open), [claude-code](https://github.com/pq-cybarg/claude-code).
 
 </details>
 
